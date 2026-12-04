@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101828">
+<title>SocialSave — Tải video</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c31;--muted:#9aa8c2;--text:#f5f7ff;--accent:#6d7cff;--line:#28334d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#26366b 0,transparent 48%),var(--bg);font-family:Inter,system-ui,Arial,sans-serif;color:var(--text);min-height:100vh;padding:28px 16px}
+.wrap{max-width:760px;margin:0 auto}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.5px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#7185ff,#9a5bff);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 25px #6475ff44}
+.hero{text-align:center;padding:62px 0 30px}.eyebrow{color:#aab7ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(34px,7vw,54px);line-height:1.08;letter-spacing:-2px;margin:14px 0}.hero p{color:var(--muted);line-height:1.7;margin:0 auto;max-width:560px}
+.card{background:linear-gradient(160deg,#19243d,#111a2d);border:1px solid var(--line);border-radius:23px;padding:25px;box-shadow:0 24px 70px #0005}.platforms{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 14px;color:#dce3f5;font-size:13px;background:#ffffff08}.input-label{font-size:13px;color:#c5cee1;font-weight:700;display:block;margin-bottom:9px}.input-row{display:flex;gap:10px}.input-row input{min-width:0;flex:1;background:#0b1325;border:1px solid #34415e;border-radius:13px;padding:16px;color:white;font-size:15px;outline:none}.input-row input:focus{border-color:#8793ff;box-shadow:0 0 0 3px #7185ff22}.btn{border:0;border-radius:13px;background:linear-gradient(135deg,#7185ff,#895dff);color:white;font-weight:800;padding:0 22px;font-size:15px;cursor:pointer;min-height:52px}.btn:disabled{opacity:.55;cursor:wait}.hint{font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.6}.status{display:none;margin-top:18px;border-radius:12px;padding:14px;font-size:14px;line-height:1.5}.status.show{display:block}.status.info{background:#26345b;color:#dce4ff}.status.error{background:#4b2530;color:#ffdce2}.status.success{background:#173d37;color:#d1fff1}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.feature{background:#ffffff06;border:1px solid #ffffff12;border-radius:15px;padding:16px}.feature b{display:block;font-size:13px;margin:8px 0 5px}.feature span{font-size:12px;color:var(--muted);line-height:1.5}.ico{font-size:21px}.foot{text-align:center;color:#74819b;font-size:12px;line-height:1.7;margin:28px auto 0;max-width:650px}
+@media(max-width:560px){body{padding:20px 13px}.hero{padding:48px 0 25px}.card{padding:18px}.input-row{flex-direction:column}.btn{width:100%}.features{grid-template-columns:1fr}.feature{display:flex;gap:12px;align-items:center}.feature b{margin:0 0 3px}}
+</style>
+</head>
+<body><main class="wrap">
+  <div class="brand"><div class="logo">↓</div>SocialSave</div>
+  <section class="hero"><div class="eyebrow">Facebook · Instagram · X</div><h1>Tải video yêu thích<br>trong vài bước</h1><p>Dán liên kết video công khai mà bạn sở hữu hoặc được phép lưu. Máy chủ sẽ xử lý và gửi tệp video về thiết bị.</p></section>
+  <section class="card">
+    <div class="platforms"><span class="pill">🔵 Facebook</span><span class="pill">📸 Instagram</span><span class="pill">𝕏 X / Twitter</span></div>
+    <label class="input-label" for="url">Liên kết video</label>
+    <div class="input-row"><input id="url" type="url" placeholder="Dán liên kết Facebook, Instagram hoặc X..." autocomplete="url"><button class="btn" id="download">Phân tích & tải</button></div>
+    <p class="hint">Hỗ trợ liên kết công khai. Không hỗ trợ video riêng tư, nội dung yêu cầu đăng nhập hoặc nội dung có biện pháp bảo vệ truy cập.</p>
+    <div id="status" class="status" role="status"></div>
+  </section>
+  <section class="features">
+    <div class="feature"><div class="ico">⚡</div><div><b>Thao tác đơn giản</b><span>Dán liên kết và tải video về máy.</span></div></div>
+    <div class="feature"><div class="ico">📱</div><div><b>Tối ưu điện thoại</b><span>Giao diện gọn nhẹ, tương thích màn hình nhỏ.</span></div></div>
+    <div class="feature"><div class="ico">🔒</div><div><b>Không lưu lịch sử</b><span>Tệp tạm được xóa sau khi gửi về thiết bị.</span></div></div>
+  </section>
+  <p class="foot">Chỉ tải nội dung bạn có quyền sử dụng và tuân thủ điều khoản của nền tảng, luật bản quyền tại nơi bạn sinh sống. SocialSave không vượt qua chế độ riêng tư, đăng nhập hoặc DRM.</p>
+</main>
+<script>
+const input=document.getElementById("url"),button=document.getElementById("download"),statusBox=document.getElementById("status");
+function show(message,type){statusBox.textContent=message;statusBox.className="status show "+type}
+button.addEventListener("click",async()=>{
+ const url=input.value.trim();
+ if(!url){show("Bạn chưa nhập liên kết video.","error");input.focus();return}
+ button.disabled=true;button.textContent="Đang xử lý…";show("Đang kết nối máy chủ và xử lý liên kết. Vui lòng đợi…","info");
+ try{
+  const response=await fetch("/api/download",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url})});
+  const type=response.headers.get("content-type")||"";
+  if(!response.ok||type.includes("application/json")){
+   const data=await response.json().catch(()=>({}));
+   throw new Error(data.error||"Không thể tải video ở thời điểm này.");
+  }
+  const blob=await response.blob(),objectUrl=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=objectUrl;a.download="video.mp4";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(objectUrl);
+  show("Đã tạo tệp tải xuống. Kiểm tra thư mục Tệp đã tải trên thiết bị.","success");
+ }catch(error){show(error.message||"Có lỗi xảy ra. Hãy thử lại.","error")}
+ finally{button.disabled=false;button.textContent="Phân tích & tải"}
+});
+input.addEventListener("keydown",e=>{if(e.key==="Enter")button.click()});
+</script>
+</body></html>
